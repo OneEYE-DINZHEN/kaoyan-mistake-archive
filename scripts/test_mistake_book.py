@@ -93,6 +93,14 @@ class MistakeBookTests(unittest.TestCase):
         self.assertIn("KMA-000001", exported)
         self.assertEqual(mb.lint_markdown(exported, "export"), [])
 
+    def test_export_uses_mobile_first_single_column_layout(self) -> None:
+        self.create()
+        exported = (self.data_dir / "错题集.md").read_text(encoding="utf-8")
+        self.assertIn("### KMA-000001\n\n#### 题目摘要", exported)
+        self.assertNotIn("### KMA-000001 ·", exported)
+        self.assertNotIn("|---", exported)
+        self.assertIn("\n---\n\n### KMA-000001", exported)
+
     def test_same_attempt_is_idempotent(self) -> None:
         first = self.create()
         second_payload = self.payload()

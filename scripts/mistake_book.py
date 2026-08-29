@@ -452,7 +452,7 @@ def lint_payload(payload: Dict[str, Any]) -> List[str]:
 def validate_latex(payload: Dict[str, Any]) -> None:
     issues = lint_payload(payload)
     if issues:
-        raise ValidationError("Android 数学排版校验失败：" + "；".join(issues))
+        raise ValidationError("手机移动端数学排版校验失败：" + "；".join(issues))
 
 
 UPSERT_KEYS = {
@@ -1886,7 +1886,13 @@ def render_markdown(connection: sqlite3.Connection, include_archived: bool = Fal
             )
             lines.extend(
                 [
-                    f"### {public_id(row['id'])} · {row['recognizable_description']}",
+                    "---",
+                    "",
+                    f"### {public_id(row['id'])}",
+                    "",
+                    "#### 题目摘要",
+                    "",
+                    row["recognizable_description"],
                     "",
                     f"- 来源：{row['source']}",
                     f"- 题号或小问：{row['problem_number']}",
@@ -2103,7 +2109,7 @@ def build_parser() -> argparse.ArgumentParser:
         ("upsert", "新建错题或记录同题再次出错"),
         ("review", "记录一次复习结果"),
         ("edit", "更正记录且不增加错误次数"),
-        ("lint", "检查 JSON 载荷中的 Android 数学排版"),
+        ("lint", "检查 JSON 载荷中的手机移动端数学排版"),
     ):
         command_parser = sub.add_parser(name, help=help_text)
         command_parser.add_argument("--input", required=True, help="UTF-8 JSON 文件；- 表示 stdin")

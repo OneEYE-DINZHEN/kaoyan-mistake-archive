@@ -14,7 +14,7 @@ python scripts/mistake_book.py --db <数据库路径> <子命令> ...
 2. `KAOYAN_MISTAKE_BOOK_DIR` 目录下的 `mistakes.sqlite3`。
 3. `$HOME/.codex/data/kaoyan-mistake-archive/mistakes.sqlite3`。
 
-默认 Markdown 与数据库同目录。若设置 `KAOYAN_MISTAKE_EXPORT_DIR`，脚本改为在该目录生成 `错题集.md`，数据库位置不变。Android 同步优先只同步这个导出目录，不要让多个设备同时打开或写入 SQLite 数据库。
+默认 Markdown 与数据库同目录。若设置 `KAOYAN_MISTAKE_EXPORT_DIR`，脚本改为在该目录生成 `错题集.md`，数据库位置不变。手机同步优先只同步这个导出目录，不要让多个设备同时打开或写入 SQLite 数据库。
 
 不要在写入失败时静默改用当前工作区。先运行 `paths` 或 `doctor` 确认实际位置。
 
@@ -160,7 +160,7 @@ python scripts/mistake_book.py restore --record-id KMA-000012
 
 所有变更成功后都会自动重建默认 `错题集.md`。
 
-## Android 排版校验
+## 移动端排版校验
 
 写入前可单独检查载荷：
 
@@ -180,11 +180,13 @@ v_a=v_e+v_r
 下一句中文说明。
 ```
 
+对话回答和导出的错题集使用单列结构，不使用 Markdown 表格。长推导拆成多个展示公式块；来源、状态和复习信息逐行展示。
+
 ## 退出状态与返回值
 
 脚本输出 UTF-8 JSON，调用方必须读取 `status`：
 
 - 退出码 `0`：成功。
-- 退出码 `2`：参数或载荷不合法，包括 Android 数学排版错误。
+- 退出码 `2`：参数或载荷不合法，包括手机移动端数学排版错误。
 - 退出码 `3`：发现可能重复项，尚未写入；必须作出同题或新题判断后重试。
 - 其他非零：数据库或文件错误。不得向用户声称已更新。
