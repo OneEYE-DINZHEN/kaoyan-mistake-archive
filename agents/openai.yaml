@@ -1,0 +1,6 @@
+interface:
+  display_name: "考研错题自动归档"
+  short_description: "考研四科错题自动归档、去重、复习排期与掌握状态追踪"
+  default_prompt: "使用 $kaoyan-mistake-archive 解答这道题，并在发现错误时自动更新我的考研错题集。"
+policy:
+  allow_implicit_invocation: true
