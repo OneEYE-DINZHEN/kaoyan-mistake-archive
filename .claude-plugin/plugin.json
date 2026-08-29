@@ -1,0 +1,11 @@
+{
+  "name": "kaoyan-mistake-archive",
+  "version": "1.0.0",
+  "description": "考研数学一、英语二、848理论力学和政治的错题自动归档、去重、复习排期与掌握状态追踪。",
+  "author": {
+    "name": "OneEYE-DINZHEN"
+  },
+  "homepage": "https://github.com/OneEYE-DINZHEN/kaoyan-mistake-archive",
+  "repository": "https://github.com/OneEYE-DINZHEN/kaoyan-mistake-archive",
+  "skills": "."
+}
