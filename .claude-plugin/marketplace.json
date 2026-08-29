@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "oneeye-kaoyan-skills",
+  "description": "OneEYE-DINZHEN 的考研学习 Skills",
+  "owner": {
+    "name": "OneEYE-DINZHEN",
+    "url": "https://github.com/OneEYE-DINZHEN"
+  },
+  "plugins": [
+    {
+      "name": "kaoyan-mistake-archive",
+      "version": "1.0.0",
+      "source": {
+        "source": "github",
+        "repo": "OneEYE-DINZHEN/kaoyan-mistake-archive"
+      },
+      "description": "自动记录、去重和复习数学一、英语二、848理论力学与政治错题。",
+      "homepage": "https://github.com/OneEYE-DINZHEN/kaoyan-mistake-archive",
+      "keywords": [
+        "kaoyan",
+        "mistake-book",
+        "study",
+        "math",
+        "mechanics"
+      ]
+    }
+  ]
+}
